@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Una pregunta importante...</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --success: #2ed573;
+            --secondary: #a29bfe;
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #2f3542;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        p.subtitle {
+            color: #57606f;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn-container-vertical {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            min-height: 140px;
+        }
+
+        button {
+            padding: 12px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Botones fijos / normales */
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+            z-index: 2;
+        }
+
+        .btn-success:hover {
+            background-color: #26b360;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        /* Botón especial de Ana Maria */
+        #btnAnaMaria {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.1rem;
+            padding: 15px 25px;
+            box-shadow: 0 4px 15px rgba(162, 155, 254, 0.3);
+            width: 100%;
+            /* Añadido para manejar el texto largo */
+            white-space: normal;
+            line-height: 1.4;
+        }
+
+        #btnAnaMaria:hover {
+            background-color: #8c82fc;
+        }
+
+        /* Clase para los botones que huyen */
+        .dodgy-btn {
+            transition: top 0.2s ease, left 0.2s ease, transform 0.1s !important;
+        }
+
+        #reconfirmView,
+        #successView {
+            display: none;
+        }
+
+        #successView {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="mainCard">
+
+        <!-- Fase 1: La Pregunta Inicial -->
+        <div id="questionView">
+            <h1>¿Quieres ser mi novia? ❤️</h1>
+            <p class="subtitle">No acepto un no por respuesta.</p>
+
+            <div class="btn-container">
+                <button id="btnYes" class="btn-success" onclick="goToReconfirm()">¡Sí!</button>
+                <button id="btnNo" class="btn-primary dodgy-btn">No</button>
+            </div>
+        </div>
+
+        <!-- Fase 2: El Doble Engaño (Reconfirmación) -->
+        <div id="reconfirmView">
+            <h1>¿Estás 100% segura? 🤔</h1>
+            <p class="subtitle">Mira que es un contrato de por vida...</p>
+
+            <div class="btn-container-vertical">
+                <!-- Este botón se vuelve escurridizo ahora -->
+                <button id="btnReconfirmYes" class="btn-success dodgy-btn">¡Sí, segurísima!</button>
+                <!-- La única opción real con el nuevo texto -->
+                <button id="btnAnaMaria" onclick="finalAccept()">Tranqui mi amor yo Ana Maria te lo voy a pedir lindo
+                    con una cena romantica y despues otra cosa y todo va por mi cuenta</button>
+            </div>
+        </div>
+
+        <!-- Fase 3: Éxito Final -->
+        <div id="successView">
+            <div class="success-icon">❤️🥰💍</div>
+            <h1>¡Sabía que dirías eso!</h1>
+            <p class="subtitle">Estaré esperando esa propuesta tan linda, Ana Maria. Te quiero. ✨</p>
+        </div>
+
+    </div>
+
+    <script>
+        const mainCard = document.getElementById('mainCard');
+        const questionView = document.getElementById('questionView');
+        const reconfirmView = document.getElementById('reconfirmView');
+        const successView = document.getElementById('successView');
+
+        // Función maestra para hacer que cualquier botón huya
+        function makeDodgy(btnElement) {
+            const moveButton = (e) => {
+                if (e.type === 'touchstart') e.preventDefault();
+
+                if (btnElement.style.position !== 'fixed') {
+                    btnElement.style.position = 'fixed';
+                }
+
+                const padding = 20;
+                const btnWidth = btnElement.offsetWidth;
+                const btnHeight = btnElement.offsetHeight;
+
+                const maxX = window.innerWidth - btnWidth - padding;
+                const maxY = window.innerHeight - btnHeight - padding;
+
+                const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+                btnElement.style.left = `${randomX}px`;
+                btnElement.style.top = `${randomY}px`;
+            };
+
+            btnElement.addEventListener('mouseover', moveButton);
+            btnElement.addEventListener('touchstart', moveButton);
+        }
+
+        // Inicializar la broma en el primer botón "No"
+        makeDodgy(document.getElementById('btnNo'));
+
+        // Pasar a la segunda fase de reconfirmación
+        function goToReconfirm() {
+            questionView.style.display = 'none';
+            reconfirmView.style.display = 'block';
+
+            // Activar la trampa en el botón "Sí" de la segunda pantalla
+            makeDodgy(document.getElementById('btnReconfirmYes'));
+        }
+
+        // Aceptación final usando el botón de Ana Maria
+        function finalAccept() {
+            reconfirmView.style.display = 'none';
+            successView.style.display = 'flex';
+
+            mainCard.style.transform = 'scale(1.05)';
+            mainCard.style.boxShadow = '0 15px 40px rgba(162, 155, 254, 0.4)';
+
+            launchCelebration();
+        }
+
+        // Celebración con corazones y brillos
+        function launchCelebration() {
+            const emojis = ['❤️', '🥰', '💍', '✨', '🌹'];
+            const particleCount = 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => createParticle(emojis), i * 50);
+            }
+        }
+
+        function createParticle(emojis) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '-50px';
+            particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+            const duration = Math.random() * 2 + 2;
+            particle.style.transition = `top ${duration}s linear, transform ${duration}s ease-in-out, opacity ${duration}s ease-in`;
+
+            document.body.appendChild(particle);
+
+            requestAnimationFrame(() => {
+                particle.style.top = '110vh';
+                particle.style.transform = `rotate(${Math.random() * 720}deg) translateX(${Math.random() * 200 - 100}px)`;
+                particle.style.opacity = '0';
+            });
+
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+
+</html>
